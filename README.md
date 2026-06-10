@@ -144,3 +144,9 @@ nginx перезапущен <br>
 <img width="975" height="758" alt="image" src="https://github.com/user-attachments/assets/b89613f7-72b4-4bba-9883-4fcebfdb58db" /> <br>
 
 index.html изменён <br>
+
+# КТ2 - Docker
+### Добавлен 10 сценарий для загрузки docker на сервера и запуска контейнеров
+<img width="1136" height="884" alt="image" src="https://github.com/user-attachments/assets/8a667e8a-a5ea-44f9-80a3-1fe2e9ddf211" />
+
+<img width="755" height="127" alt="image" src="https://github.com/user-attachments/assets/a80dd9a6-6eb1-4714-812c-810f7030c932" />
