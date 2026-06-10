@@ -1,0 +1,17 @@
+---
+- name: Create new administrator
+  hosts: nodes
+  become: yes
+
+  tasks:
+
+    # Создаем пользователя
+    - name: Add new user
+      user:
+        name: newadmin
+        password: "{{ '123' | password_hash('sha512') }}"
+        shell: /bin/bash
+        groups: sudo
+        append: yes
+        create_home: yes
+        state: present

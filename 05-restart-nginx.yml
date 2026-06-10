@@ -1,0 +1,13 @@
+---
+- name: Restart Nginx service
+  hosts: nodes
+  become: yes
+
+  tasks:
+
+    # Перезапуск nginx
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
+        enabled: yes

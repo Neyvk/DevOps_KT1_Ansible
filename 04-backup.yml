@@ -1,0 +1,29 @@
+---
+- name: Backup Nginx configuration files
+  hosts: nodes
+  become: yes
+
+  tasks:
+
+    # Создаём папку на controller
+    - name: Create backup directory on controller
+      delegate_to: localhost
+      run_once: true
+      become: false
+      file:
+        path: ./backup
+        state: directory
+
+    # Копируем nginx.conf с node на controller
+    - name: Fetch nginx config
+      fetch:
+        src: /etc/nginx/nginx.conf
+        dest: ./backup/{{ inventory_hostname }}-nginx.conf
+        flat: yes
+
+    # Копируем default site config
+    - name: Fetch default site config
+      fetch:
+        src: /etc/nginx/sites-available/default
+        dest: ./backup/{{ inventory_hostname }}-default-site
+        flat: yes

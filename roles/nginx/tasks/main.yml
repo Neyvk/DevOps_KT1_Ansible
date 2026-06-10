@@ -1,0 +1,18 @@
+---
+# Обновляем список пакетов
+- name: Update apt cache
+  apt:
+    update_cache: yes
+
+# Устанавливаем nginx
+- name: Install nginx
+  apt:
+    name: nginx
+    state: present
+
+# Запускаем и включаем сервис
+- name: Start nginx
+  service:
+    name: nginx
+    state: started
+    enabled: yes

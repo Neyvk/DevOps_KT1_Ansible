@@ -1,0 +1,52 @@
+---
+- name: Install and configure PostgreSQL
+  hosts: nodes
+  become: yes
+
+  vars:
+    db_name: testdb
+    db_user: testuser
+    db_password: "123"
+
+  tasks:
+
+    # Обновление пакетов
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    # Установка PostgreSQL
+    - name: Install PostgreSQL
+      apt:
+        name:
+          - postgresql
+          - postgresql-contrib
+        state: present
+
+    # Запуск сервиса
+    - name: Start PostgreSQL
+      service:
+        name: postgresql
+        state: started
+        enabled: yes
+
+    # Установка Python библиотеки
+    - name: Install Python dependencies
+      apt:
+        name: python3-psycopg2
+        state: present
+
+    # Создание базы данных
+    - name: Create database
+      postgresql_db:
+        name: "{{ db_name }}"
+      become_user: postgres
+
+    # Создание пользователя
+    - name: Create database user
+      postgresql_user:
+        name: "{{ db_user }}"
+        password: "{{ db_password }}"
+        db: "{{ db_name }}"
+        priv: "ALL"
+      become_user: postgres

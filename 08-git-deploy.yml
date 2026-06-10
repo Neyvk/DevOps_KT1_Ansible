@@ -1,0 +1,50 @@
+---
+- name: Deploy application from Git repository
+  hosts: nodes
+  become: yes
+
+  vars:
+    repo_url: "https://github.com/mdn/beginner-html-site-styled.git"
+    deploy_path: "/var/www/html"
+
+  tasks:
+
+    # Установка git
+    - name: Install Git
+      apt:
+        name: git
+        state: present
+        update_cache: yes
+
+    # Установка nginx
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    # Удаляем старую версию приложения
+    - name: Remove old app directory
+      file:
+        path: "{{ deploy_path }}"
+        state: absent
+
+    # Клонируем репозиторий
+    - name: Clone Git repository
+      git:
+        repo: "{{ repo_url }}"
+        dest: "{{ deploy_path }}"
+
+    # Настраиваем права
+    - name: Set permissions
+      file:
+        path: "{{ deploy_path }}"
+        owner: www-data
+        group: www-data
+        recurse: yes
+
+    # Перезапуск nginx
+    - name: Restart nginx
+      service:
+        name: nginx
+        state: restarted
+        enabled: yes

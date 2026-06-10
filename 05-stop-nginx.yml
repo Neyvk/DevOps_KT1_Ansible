@@ -1,0 +1,12 @@
+---
+- name: Stop Nginx service
+  hosts: nodes
+  become: yes
+
+  tasks:
+
+    # Остановка nginx
+    - name: Stop nginx
+      service:
+        name: nginx
+        state: stopped

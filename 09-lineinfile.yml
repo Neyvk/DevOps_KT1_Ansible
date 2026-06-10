@@ -1,0 +1,29 @@
+---
+- name: Modify index.html using lineinfile
+  hosts: nodes
+  become: yes
+
+  vars:
+    file_path: "/var/www/html/index.html"
+
+  tasks:
+
+    # Проверяем, что файл существует
+    - name: Ensure index.html exists
+      file:
+        path: "{{ file_path }}"
+        state: touch
+
+    # Добавляем или заменяем строку title
+    - name: Set page title
+      lineinfile:
+        path: "{{ file_path }}"
+        regexp: "<title>"
+        line: "<title>MIIMIIMIMIMIMIMIM</title>"
+
+    # Добавляем заголовок h1
+    - name: Add header text
+      lineinfile:
+        path: "{{ file_path }}"
+        regexp: "<h1>"
+        line: "<h1>bebebbebe bububub</h1>"

@@ -1,0 +1,21 @@
+---
+- name: Update Ubuntu and reboot
+  hosts: nodes
+  become: yes
+
+  tasks:
+
+    # Обновление списка пакетов
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    # Обновление всех пакетов
+    - name: Upgrade packages
+      apt:
+        upgrade: yes
+
+    # Перезагрузка сервера
+    - name: Reboot server
+      reboot:
+        reboot_timeout: 300

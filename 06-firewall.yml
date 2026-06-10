@@ -1,0 +1,32 @@
+---
+- name: Configure UFW firewall
+  hosts: nodes
+  become: yes
+
+  tasks:
+
+    # Устанавливаем UFW
+    - name: Install UFW
+      apt:
+        name: ufw
+        state: present
+        update_cache: yes
+
+    # Разрешаем SSH
+    - name: Allow SSH
+      ufw:
+        rule: allow
+        name: OpenSSH
+
+    # Разрешаем HTTP
+    - name: Allow HTTP
+      ufw:
+        rule: allow
+        port: '80'
+        proto: tcp
+
+    # Включаем firewall
+    - name: Enable UFW
+      ufw:
+        state: enabled
+        policy: deny
